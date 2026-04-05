@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "date_start": 1775174400,
+    "date_finish": 1775178000,
+    "name": "Some name",
+    "description": "Some desc"
+  },
+  {
+    "id": 2,
+    "date_start": 1775196000,
+    "date_finish": 1775199600,
+    "name": "Some name",
+    "description": "Some desc"
+  },
+  {
+    "id": 3,
+    "date_start": 1775210400,
+    "date_finish": 1775214000,
+    "name": "Some name",
+    "description": "Some desc"
+  }
+]

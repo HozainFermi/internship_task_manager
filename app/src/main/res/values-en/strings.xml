@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_title">Task Manager</string>
+    <string name="edit_task_title">Edit Task</string>
+    <string name="tasks_for_day_title">Tasks for today</string>
+    <string name="pic_a_date_btn">Pic a date</string>
+    <string name="start_time_btn">Start time</string>
+    <string name="finish_time_btn">Finish time</string>
+    <string name="save_btn">Save</string>
+    <string name="delete_btn">Delete</string>
+</resources>

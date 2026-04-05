@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name" translatable="false">Tasks</string>
+    <string name="main_title">Ежедневник</string>
+    <string name="edit_task_title">Редактирование задачи</string>
+    <string name="tasks_for_day_title">Расписание на день</string>
+    <string name="pic_a_date_btn">Выбрать дату</string>
+    <string name="start_time_btn">Время начала</string>
+    <string name="finish_time_btn">Время окончания</string>
+    <string name="save_btn">Сохранить</string>
+    <string name="delete_btn">Удалить</string>
+</resources>
