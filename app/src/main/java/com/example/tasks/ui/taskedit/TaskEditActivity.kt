@@ -1,5 +1,7 @@
 package com.example.tasks.ui.taskedit
 
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -9,7 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.tasks.R
 import com.example.tasks.data.repository.TaskRepository
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class TaskEditActivity : AppCompatActivity() {
 
@@ -24,6 +28,8 @@ class TaskEditActivity : AppCompatActivity() {
     private lateinit var saveButton: Button
     private lateinit var deleteButton: Button
 
+    private val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+    private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
     private var selectedDate: Calendar = Calendar.getInstance()
     private var selectedStartTime: Calendar = Calendar.getInstance()
     private var selectedFinishTime: Calendar = Calendar.getInstance()
@@ -75,16 +81,43 @@ class TaskEditActivity : AppCompatActivity() {
     }
 
     private fun showDatePicker() {
-        // Упрощённо — для реального кода используйте DatePickerDialog
-        Toast.makeText(this, "Выберите дату (в релизе будет DatePicker)", Toast.LENGTH_SHORT).show()
+        DatePickerDialog(
+            this,
+            { _, year, month, dayOfMonth ->
+                selectedDate.set(year, month, dayOfMonth)
+                updateButtonsText()
+            },
+            selectedDate.get(Calendar.YEAR),
+            selectedDate.get(Calendar.MONTH),
+            selectedDate.get(Calendar.DAY_OF_MONTH)
+        ).show()
     }
 
     private fun showTimePicker(isStartTime: Boolean) {
-        Toast.makeText(this, "Выберите время (в релизе будет TimePicker)", Toast.LENGTH_SHORT).show()
+        val calendar = if (isStartTime) selectedStartTime else selectedFinishTime
+
+        TimePickerDialog(
+            this,
+            { _, hourOfDay, minute ->
+                if (isStartTime) {
+                    selectedStartTime.set(Calendar.HOUR_OF_DAY, hourOfDay)
+                    selectedStartTime.set(Calendar.MINUTE, minute)
+                } else {
+                    selectedFinishTime.set(Calendar.HOUR_OF_DAY, hourOfDay)
+                    selectedFinishTime.set(Calendar.MINUTE, minute)
+                }
+                updateButtonsText()
+            },
+            calendar.get(Calendar.HOUR_OF_DAY),
+            calendar.get(Calendar.MINUTE),
+            true
+        ).show()
     }
 
     private fun updateButtonsText() {
-        // Обновит текст кнопок после выбора даты/времени
+        dateButton.text = dateFormat.format(selectedDate.time)
+        timeStartButton.text = timeFormat.format(selectedStartTime.time)
+        timeFinishButton.text = timeFormat.format(selectedFinishTime.time)
     }
 
     private fun saveTask() {
