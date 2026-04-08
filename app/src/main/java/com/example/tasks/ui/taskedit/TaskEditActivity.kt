@@ -122,6 +122,7 @@ class TaskEditActivity : AppCompatActivity() {
 
     private fun saveTask() {
         val name = nameEditText.text.toString()
+
         if (name.isBlank()) {
             nameEditText.error = "Введите название"
             return
